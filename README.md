@@ -57,8 +57,10 @@ Screenshots:
 
 ## 🛠 Technologies
 
-- Framework: `Angular 18`
-- Testing: `Karma`,
+- Framework: `Angular 22`
+- Language: `TypeScript 6`
+- Testing: `Karma 6`
+- Runtime: `Node 24`
 - Deployment: `GitHub Pages`
 
 ---
