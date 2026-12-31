@@ -31,7 +31,7 @@
     {
       "name": "flash-cards-api",
       "urls": [
-        "https://home-page-api-34607.herokuapp.com/flash-cards"
+        "https://home-page-api.ryan-brock.com/flash-cards"
       ],
       "cacheConfig": {
         "strategy": "freshness",
