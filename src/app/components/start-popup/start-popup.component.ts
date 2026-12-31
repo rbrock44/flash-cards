@@ -22,6 +22,7 @@ export class StartPopupComponent {
   }
   @Output() startFlashCards = new EventEmitter<StartSettings>();
   @Input() showExampleOption = false;
+  @Input() dueCount = 0;
   showPopup: boolean = false;
 
   settingsForm: FormGroup;
@@ -30,7 +31,8 @@ export class StartPopupComponent {
     this.settingsForm = this.fb.group({
       isRandomOrder: [false],
       showAnswerFirst: [false],
-      showExampleAutomatically: [false]
+      showExampleAutomatically: [false],
+      onlyDue: [false]
     });
   }
 
@@ -53,6 +55,7 @@ export class StartPopupComponent {
       isIndexOrder: !this.settingsForm.get('isRandomOrder')?.value,
       showQuestionFirst: !this.settingsForm.get('showAnswerFirst')?.value,
       showExampleAutomatically: this.settingsForm.get('showExampleAutomatically')?.value,
+      onlyDue: this.dueCount > 0 && this.settingsForm.get('onlyDue')?.value,
     };
     this.startFlashCards.emit(settings);
   }

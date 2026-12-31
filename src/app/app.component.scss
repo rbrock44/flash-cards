@@ -126,6 +126,12 @@
   cursor: pointer;
 }
 
+.due {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  color: var(--accent-amber);
+}
+
 .sub-list-item:hover {
   background-color: var(--surface-hover);
 }

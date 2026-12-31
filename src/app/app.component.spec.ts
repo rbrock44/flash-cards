@@ -100,4 +100,27 @@ describe('AppComponent', () => {
 
     expect(app.flashCards.map(card => card.id)).toEqual(flashCards.map((_, i) => `${i}`));
   });
+
+  it('should study only due cards, and restore the same round from its link', () => {
+    localStorage.clear();
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    const location = TestBed.inject(Location);
+    fixture.detectChanges();
+    const flashCards = ['a', 'b', 'c'].map(id => ({ id, question: `q-${id}`, answer: `a-${id}` }));
+    app.data = { categories: [{ id: '1', name: 'Spanish', subCategories: [{ id: '1-1', name: 'Verbs', flashCards }] }] };
+    app.selectedCategory = app.data.categories[0];
+    app.selectedSubCategory = app.selectedCategory.subCategories[0];
+
+    app.recordAnswer({ card: flashCards[1], knewIt: false });
+    app.recordAnswer({ card: flashCards[2], knewIt: true });
+    app.startFlashCards({ showQuestionFirst: true, isIndexOrder: true, showExampleAutomatically: false, onlyDue: true });
+    expect(app.flashCards.map(card => card.id)).toEqual(['b']);
+
+    app.recordAnswer({ card: flashCards[1], knewIt: true });
+    app.homeClick();
+    location.back();
+    expect(app.flashCards.map(card => card.id)).toEqual(['b']);
+    localStorage.clear();
+  });
 });

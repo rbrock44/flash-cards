@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { Progress } from '../type/progress.type';
-import { answerCard, mergeProgress, parseBackup, readCards, toBackup } from '../utility/progress';
+import { answerCard, isDue, mergeProgress, parseBackup, readCards, toBackup } from '../utility/progress';
 
 const STORAGE_KEY = 'flash-cards-progress';
 
@@ -13,6 +13,10 @@ export class ProgressService {
 
   answer(key: string, knewIt: boolean): void {
     this.save({ ...this.cards(), [key]: answerCard(this.cards()[key], knewIt, new Date()) });
+  }
+
+  isDue(key: string): boolean {
+    return isDue(this.cards()[key], new Date());
   }
 
   export(): string {

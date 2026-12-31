@@ -74,6 +74,7 @@
                     class="sub-list-item"
                   >
                     {{subCategory.name}}
+                    <span class="due" *ngIf="dueCards(mainCategory, subCategory).length as due">{{due}} due</span>
                   </li>
                 </ul>
               </div>
@@ -103,6 +104,7 @@
   <app-start-popup
     #startPopup
     [showExampleOption]="showExample()"
+    [dueCount]="selectedCategory && selectedSubCategory ? dueCards(selectedCategory, selectedSubCategory).length : 0"
     (startFlashCards)="startFlashCards($event)"
   />
 </main>

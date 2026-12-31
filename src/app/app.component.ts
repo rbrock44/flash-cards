@@ -45,6 +45,7 @@ export class AppComponent implements OnInit {
   showQuestionUrlParam: string = 'showQuestionFirst';
   isIndexOrderUrlParam: string = 'isIndexOrder';
   showExampleUrlParam: string = 'showExampleAutomatically';
+  onlyDueUrlParam: string = 'onlyDue';
   idsInOrderUrlParam: string = 'idsInOrder';
   cardIndexUrlParam: string = 'cardIndex';
 
@@ -112,6 +113,7 @@ export class AppComponent implements OnInit {
           isIndexOrder: isIndexOrderParam,
           showQuestionFirst: showQuestionParam,
           showExampleAutomatically: showExampleParam,
+          onlyDue: queryParams.get(this.onlyDueUrlParam) === 'true',
         };
 
         this.startFlashCardsFromUrlParams(newSettings, idsInOrderParam);
@@ -150,11 +152,11 @@ export class AppComponent implements OnInit {
 
   startFlashCards(settings: StartSettings) {
     this.settings = settings;
-    if (settings.isIndexOrder) {
-      this.flashCards = this.selectedSubCategory!.flashCards;
-    } else {
-      this.flashCards = shuffle(this.selectedSubCategory!.flashCards);
-    }
+    this.cardIndex = 0;
+    const cards = settings.onlyDue
+      ? this.dueCards(this.selectedCategory!, this.selectedSubCategory!)
+      : this.selectedSubCategory!.flashCards;
+    this.flashCards = settings.isIndexOrder ? cards : shuffle(cards);
     const ids = this.flashCards.map(x => x.id);
 
     this.flashCardReady = true;
@@ -164,13 +166,19 @@ export class AppComponent implements OnInit {
 
   startFlashCardsFromUrlParams(settings: StartSettings, ids: string[]) {
     this.settings = settings;
-    this.flashCards = orderByIds(this.selectedSubCategory!.flashCards, ids);
+    // A review link names the cards that were due when it started; the rest of the deck stays out.
+    const cards = this.selectedSubCategory!.flashCards.filter(card => !settings.onlyDue || ids.includes(card.id));
+    this.flashCards = orderByIds(cards, ids);
 
     this.flashCardReady = true;
   }
 
   recordAnswer({ card, knewIt }: { card: FlashCard, knewIt: boolean }): void {
     this.progress.answer(cardKey(this.selectedCategory!.id, this.selectedSubCategory!.id, card.id), knewIt);
+  }
+
+  dueCards(category: MainCategory, subCategory: SubCategory): FlashCard[] {
+    return subCategory.flashCards.filter(card => this.progress.isDue(cardKey(category.id, subCategory.id, card.id)));
   }
 
   showExample(): boolean {
@@ -190,6 +198,9 @@ export class AppComponent implements OnInit {
       queryParams.set(this.showQuestionUrlParam, this.settings.showQuestionFirst ? 'true' : 'false');
       queryParams.set(this.isIndexOrderUrlParam, this.settings.isIndexOrder ? 'true' : 'false');
       queryParams.set(this.showExampleUrlParam, this.settings.showExampleAutomatically ? 'true' : 'false');
+      if (this.settings.onlyDue) {
+        queryParams.set(this.onlyDueUrlParam, 'true');
+      }
       queryParams.set(this.idsInOrderUrlParam, cardIdsOrdered.join('-'));
 
     }

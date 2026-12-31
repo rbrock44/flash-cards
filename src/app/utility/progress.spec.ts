@@ -1,7 +1,7 @@
 import { CardProgress } from '../type/progress.type';
-import { answerCard, cardKey, mergeProgress, parseBackup, readCards, toBackup } from './progress';
+import { answerCard, cardKey, isDue, mergeProgress, parseBackup, readCards, toBackup } from './progress';
 
-const card = (last: string, right = 1, wrong = 0): CardProgress => ({ right, wrong, last: `${last}T12:00:00.000Z` });
+const card = (last: string, right = 1, wrong = 0): CardProgress => ({ right, wrong, last: `${last}T12:00:00.000Z`, step: 1, due: last });
 
 describe('progress', () => {
   it('should tell cards with the same id in different decks apart', () => {
@@ -12,7 +12,7 @@ describe('progress', () => {
     const now = new Date('2026-01-02T03:04:05Z');
     const first = answerCard(undefined, true, now);
 
-    expect(first).toEqual({ right: 1, wrong: 0, last: '2026-01-02T03:04:05.000Z' });
+    expect(first).toMatchObject({ right: 1, wrong: 0, last: '2026-01-02T03:04:05.000Z' });
     expect(answerCard(first, false, now)).toMatchObject({ right: 1, wrong: 1 });
   });
 
@@ -40,9 +40,51 @@ describe('progress', () => {
   });
 
   it('should leave out damaged cards', () => {
-    expect(readCards({ ok: card('2026-01-05'), a: null, b: 'x', c: { right: -1, wrong: 0, last: '2026-01-01' }, d: { right: 1, wrong: 0, last: 'never' } }))
+    expect(readCards({ ok: card('2026-01-05'), a: null, b: 'x', c: { right: -1, wrong: 0, last: '2026-01-01' }, d: { right: 1, wrong: 0, last: 'never' }, e: { ...card('2026-01-05'), due: 'soon' } }))
       .toEqual({ ok: card('2026-01-05') });
     expect(readCards(null)).toEqual({});
     expect(readCards([1])).toEqual({});
+  });
+});
+
+describe('review schedule', () => {
+  const day = (date: number) => new Date(2026, 0, date, 22, 30);
+
+  it('should wait longer after each right answer, up to 30 days', () => {
+    let card = answerCard(undefined, true, day(1));
+    const dues = [card.due];
+    for (let i = 0; i < 5; i++) {
+      const [year, month, date] = card.due.split('-').map(Number);
+      card = answerCard(card, true, new Date(year, month - 1, date));
+      dues.push(card.due);
+    }
+
+    expect(dues).toEqual(['2026-01-02', '2026-01-05', '2026-01-12', '2026-01-26', '2026-02-25', '2026-03-27']);
+  });
+
+  it('should make a missed card due the same day and start its waits over', () => {
+    const known = answerCard(answerCard(undefined, true, day(1)), true, day(2));
+    const missed = answerCard(known, false, day(3));
+
+    expect(isDue(missed, day(3))).toBe(true);
+    expect(answerCard(missed, true, day(3)).due).toBe('2026-01-04');
+  });
+
+  it('should not stretch the wait when a card is practiced early', () => {
+    const first = answerCard(undefined, true, day(1));
+    const again = answerCard(first, true, day(1));
+
+    expect(again.due).toBe(first.due);
+    expect(again.step).toBe(first.step);
+    expect(again.right).toBe(2);
+  });
+
+  it('should be due from its day on, and never when it has not been studied', () => {
+    const card = answerCard(undefined, true, day(1));
+
+    expect(isDue(card, day(1))).toBe(false);
+    expect(isDue(card, day(2))).toBe(true);
+    expect(isDue(card, day(20))).toBe(true);
+    expect(isDue(undefined, day(1))).toBe(false);
   });
 });

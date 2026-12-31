@@ -41,6 +41,7 @@ Decks live as one `flash-card-data.json` file in that sibling repo, shaped as `c
     - Forward and backward arrows - to navigate through flash cards
     - Answer/Question - click this blue/green flashcard to see the other side
     - `Missed` / `Got it` - shown once the card is flipped, saves how you did and moves on
+- `Due` cards - a card you got right comes back after 1, 3, 7, 14, then 30 days, and a missed card is due again the same day. Decks show how many cards are due, and the start options can limit a round to them
 - `Back up` / `Restore` - progress is kept in this browser only; `Back up` downloads it as a file and `Restore` adds a file to what is already there, keeping the newer answer for each card
 
 Screenshots:

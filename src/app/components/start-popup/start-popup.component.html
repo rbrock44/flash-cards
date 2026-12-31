@@ -7,6 +7,9 @@
       </div>
       <div class="popup-body">
         <form [formGroup]="settingsForm">
+          <label *ngIf="dueCount > 0">
+            <input type="checkbox" formControlName="onlyDue" /> Only Cards Due For Review ({{dueCount}})
+          </label>
           <label>
             <input type="checkbox" formControlName="isRandomOrder" /> In Random Order
           </label>

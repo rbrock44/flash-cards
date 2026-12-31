@@ -26,4 +26,6 @@ export interface StartSettings {
   showQuestionFirst: boolean;
   isIndexOrder: boolean;
   showExampleAutomatically: boolean;
+  /** Study only the cards that are due for review. */
+  onlyDue?: boolean;
 }
