@@ -1,6 +1,6 @@
 import {FlashcardsData, SubCategory} from "../type/flash-card.type";
 
-const baseUrl = 'https://home-page-api-34607.herokuapp.com/flash-cards';
+const baseUrl = 'https://home-page-api.ryan-brock.com/flash-cards';
 
 export async function getFlashCards(): Promise<FlashcardsData> {
   try {
@@ -12,14 +12,18 @@ export async function getFlashCards(): Promise<FlashcardsData> {
       cache: 'no-store',
     });
 
+    if (!response.ok) {
+      throw new Error(`Flash cards request failed with ${response.status}`);
+    }
+
     return (await response.json()) as FlashcardsData;
   } catch (error) {
     console.log(error);
-    return getLocalCards(error);
+    return getLocalCards();
   }
 }
 
-function getLocalCards(error: any): Promise<FlashcardsData> {
+function getLocalCards(): Promise<FlashcardsData> {
   const subCategory1: SubCategory = {
     id: '1-1',
     name: '100 Words',
@@ -409,12 +413,8 @@ function getLocalCards(error: any): Promise<FlashcardsData> {
           subCategory4,
           subCategory5,
         ]
-      },
-      {
-        id: '2',
-        name: `${error}`,
-        subCategories: []
       }
-    ]
+    ],
+    isBuiltIn: true
   });
 }

@@ -123,4 +123,18 @@ describe('AppComponent', () => {
     expect(app.flashCards.map(card => card.id)).toEqual(['b']);
     localStorage.clear();
   });
+
+  it('should explain when only the built-in decks could be loaded', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    vi.spyOn(window, 'fetch').mockRejectedValue(new TypeError('Failed to fetch'));
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    await new Promise(resolve => setTimeout(resolve));
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('.offline')?.textContent).toContain(`Couldn't load the latest decks`);
+    expect(compiled.querySelector('.links-section')?.textContent).not.toContain('Failed to fetch');
+    vi.restoreAllMocks();
+  });
 });

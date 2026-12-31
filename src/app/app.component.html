@@ -53,6 +53,10 @@
       <div *ngIf="!this.flashCardReady">
         <h1 class="title">Flash Cards</h1>
 
+        <p *ngIf="data.isBuiltIn" class="offline" role="status">
+          Couldn't load the latest decks, so these are the built-in ones. Check your connection and reload to try again.
+        </p>
+
         <div class="links-section">
           <ul class="list-group">
             <li class="list-group-item" *ngFor="let mainCategory of data.categories; let i = index" (click)="toggleCategory(mainCategory, $event)">

@@ -20,6 +20,8 @@ export interface MainCategory {
 
 export interface FlashcardsData {
   categories: MainCategory[];
+  /** Set when the decks could not be loaded and these are the built-in ones. */
+  isBuiltIn?: boolean;
 }
 
 export interface StartSettings {
