@@ -6,6 +6,7 @@ import {CommonModule, isPlatformBrowser, Location} from "@angular/common";
 import {FlashCardsComponent} from "./components/flash-cards/flash-cards.component";
 import {StartPopupComponent} from "./components/start-popup/start-popup.component";
 import {ThemeService} from "./services/theme.service";
+import {hasExamples, orderByIds, shuffle} from "./utility/deck";
 
 @Component({
     selector: 'app-root',
@@ -147,7 +148,7 @@ export class AppComponent implements OnInit {
     if (settings.isIndexOrder) {
       this.flashCards = this.selectedSubCategory!.flashCards;
     } else {
-      this.flashCards = this.shuffleArray(this.selectedSubCategory!.flashCards);
+      this.flashCards = shuffle(this.selectedSubCategory!.flashCards);
     }
     const ids = this.flashCards.map(x => x.id);
 
@@ -158,23 +159,13 @@ export class AppComponent implements OnInit {
 
   startFlashCardsFromUrlParams(settings: StartSettings, ids: string[]) {
     this.settings = settings;
-    this.flashCards = this.selectedSubCategory!.flashCards.sort((a, b) => {
-      return ids.indexOf(a.id) - ids.indexOf(b.id);
-    });
+    this.flashCards = orderByIds(this.selectedSubCategory!.flashCards, ids);
 
     this.flashCardReady = true;
   }
 
-  shuffleArray<T>(array: T[]): T[] {
-    for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1)); // Generate a random index
-      [array[i], array[j]] = [array[j], array[i]];  // Swap elements
-    }
-    return array;
-  }
-
   showExample(): boolean {
-    return this.selectedSubCategory ? this.selectedSubCategory.flashCards.filter(x => x.example && x.example.trim().length > 0).length > 0 : false;
+    return hasExamples(this.selectedSubCategory?.flashCards ?? []);
   }
 
   private buildUrl(category: string | null | undefined = '', subCategory: string | null | undefined = '', cardIdsOrdered: string[] = []): string {

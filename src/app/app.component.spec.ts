@@ -85,4 +85,19 @@ describe('AppComponent', () => {
     expect(app.settings.showQuestionFirst).toBe(true);
     expect(app.settings.isIndexOrder).toBe(false);
   });
+
+  it('should go back to deck order after a random round', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    fixture.detectChanges();
+    const flashCards = Array.from({ length: 30 }, (_, i) => ({ id: `${i}`, question: `q${i}`, answer: `a${i}` }));
+    app.selectedCategory = { id: '1', name: 'Spanish', subCategories: [{ id: '1-1', name: 'Verbs', flashCards }] };
+    app.selectedSubCategory = app.selectedCategory.subCategories[0];
+    const settings = { showQuestionFirst: true, showExampleAutomatically: false };
+
+    app.startFlashCards({ ...settings, isIndexOrder: false });
+    app.startFlashCards({ ...settings, isIndexOrder: true });
+
+    expect(app.flashCards.map(card => card.id)).toEqual(flashCards.map((_, i) => `${i}`));
+  });
 });
