@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798133476759,
+  "timestamp": 1798682888238,
   "index": "/index.csr.html",
   "assetGroups": [
     {
@@ -14,7 +14,7 @@
         "/favicon.ico",
         "/index.csr.html",
         "/index.html",
-        "/main-LV6436XW.js",
+        "/main-IWX56JVP.js",
         "/manifest.webmanifest",
         "/polyfills-EZ4WMEN6.js",
         "/styles-J27KUIIN.css"
@@ -36,7 +36,8 @@
         "/icons/icon-384x384.png",
         "/icons/icon-512x512.png",
         "/icons/icon-72x72.png",
-        "/icons/icon-96x96.png"
+        "/icons/icon-96x96.png",
+        "/og-image.png"
       ],
       "patterns": []
     }
@@ -45,7 +46,7 @@
     {
       "name": "flash-cards-api",
       "patterns": [
-        "https:\\/\\/home-page-api-34607\\.herokuapp\\.com\\/flash-cards"
+        "https:\\/\\/home-page-api\\.ryan-brock\\.com\\/flash-cards"
       ],
       "strategy": "freshness",
       "maxSize": 10,
@@ -67,10 +68,11 @@
     "/icons/icon-512x512.png": "7fe34f4491c96c174b3a9c48ff2c976de9026315",
     "/icons/icon-72x72.png": "d702a89ed6ef26289f3570ee31bb399caff3e94d",
     "/icons/icon-96x96.png": "d4b7a204efae5ca408c5c2cb716d9474ec529730",
-    "/index.csr.html": "feb45f61e43f11dc8a58468c932a34fdc3f43f11",
-    "/index.html": "9644db741e45640ab0c1963d17b03c5c6ebc5179",
-    "/main-LV6436XW.js": "5c5d40afe6e8dd67a8f71bd9a5feb3152cbd5bc8",
+    "/index.csr.html": "032706b0fc839d69d47db5b763f075341162aa7e",
+    "/index.html": "9caf375ac74f8e09efae376f705374a32f6b540d",
+    "/main-IWX56JVP.js": "e10f14f7b8a931fd769cf7ebfa2060584ee832bf",
     "/manifest.webmanifest": "466f3a45754e7593843f423b9a2d832275e256f0",
+    "/og-image.png": "156aacd9be05103fb8a4e0b84212a18ef0111049",
     "/polyfills-EZ4WMEN6.js": "ddca94cae19b7df020740291def0a9d26641ffaf",
     "/styles-J27KUIIN.css": "3a838a77a0dd4e921ac2bb274c128f88d84bcff2"
   },
