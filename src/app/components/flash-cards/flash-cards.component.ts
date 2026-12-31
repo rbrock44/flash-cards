@@ -1,5 +1,5 @@
 import {CommonModule, Location} from '@angular/common';
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {FlashCard} from '../../type/flash-card.type';
 
 @Component({
@@ -15,8 +15,12 @@ export class FlashCardsComponent implements OnInit {
   @Input() showQuestionFirst: boolean = true;
   @Input() showExampleAutomatically: boolean = true;
 
+  @Output() answered = new EventEmitter<{ card: FlashCard, knewIt: boolean }>();
+
   isQuestionVisible: boolean = this.showQuestionFirst;
   isExampleVisible: boolean = this.showExampleAutomatically;
+
+  isAnswered: boolean = false;
 
   cardIndexUrlParam: string = 'cardIndex';
 
@@ -51,6 +55,17 @@ export class FlashCardsComponent implements OnInit {
     }
   }
 
+  answer(knewIt: boolean) {
+    this.answered.emit({ card: this.flashCards[this.currentIndex], knewIt });
+    this.isAnswered = true;
+    this.goToNext();
+  }
+
+  /** Marking a card only makes sense once both sides have been seen. */
+  canAnswer(): boolean {
+    return !this.isAnswered && this.isQuestionVisible !== this.showQuestionFirst;
+  }
+
   toggleQuestionAnswer(event: any) {
     if (event.target.classList.contains('example-button')) {
       return;
@@ -65,6 +80,7 @@ export class FlashCardsComponent implements OnInit {
 
   resetQuestionAnswer() {
     this.isQuestionVisible = this.showQuestionFirst;
+    this.isAnswered = false;
   }
 
   resetExample() {

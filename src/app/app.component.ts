@@ -6,6 +6,9 @@ import {CommonModule, isPlatformBrowser, Location} from "@angular/common";
 import {FlashCardsComponent} from "./components/flash-cards/flash-cards.component";
 import {StartPopupComponent} from "./components/start-popup/start-popup.component";
 import {ThemeService} from "./services/theme.service";
+import {ProgressService} from "./services/progress.service";
+import {ProgressBackupComponent} from "./components/progress-backup/progress-backup.component";
+import {cardKey} from "./utility/progress";
 import {hasExamples, orderByIds, shuffle} from "./utility/deck";
 
 @Component({
@@ -14,7 +17,8 @@ import {hasExamples, orderByIds, shuffle} from "./utility/deck";
         CommonModule,
         RouterOutlet,
         FlashCardsComponent,
-        StartPopupComponent
+        StartPopupComponent,
+        ProgressBackupComponent
     ],
     providers: [],
     templateUrl: './app.component.html',
@@ -47,7 +51,8 @@ export class AppComponent implements OnInit {
   constructor(
       private location: Location,
       @Inject(PLATFORM_ID) private platformId: Object,
-      protected themeService: ThemeService
+      protected themeService: ThemeService,
+      private progress: ProgressService
   ) {}
 
   ngOnInit(): void {
@@ -162,6 +167,10 @@ export class AppComponent implements OnInit {
     this.flashCards = orderByIds(this.selectedSubCategory!.flashCards, ids);
 
     this.flashCardReady = true;
+  }
+
+  recordAnswer({ card, knewIt }: { card: FlashCard, knewIt: boolean }): void {
+    this.progress.answer(cardKey(this.selectedCategory!.id, this.selectedSubCategory!.id, card.id), knewIt);
   }
 
   showExample(): boolean {

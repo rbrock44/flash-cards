@@ -81,6 +81,7 @@
             </li>
           </ul>
         </div>
+        <app-progress-backup />
       </div>
       <div *ngIf="this.flashCardReady" class="flash-cards-container">
         <p><strong>Main Category:</strong> {{this.selectedCategory?.name}}</p>
@@ -91,6 +92,7 @@
           [showExampleAutomatically]="settings.showExampleAutomatically"
           [flashCards]="flashCards"
           [currentIndex]="cardIndex"
+          (answered)="recordAnswer($event)"
         >
         </app-flash-cards>
       </div>

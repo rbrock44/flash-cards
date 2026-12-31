@@ -1,0 +1,42 @@
+.progress-backup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.studied {
+  margin-right: auto;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+button {
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.message {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.message:empty {
+  display: none;
+}

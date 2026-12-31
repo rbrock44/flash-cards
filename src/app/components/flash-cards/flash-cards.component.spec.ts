@@ -82,4 +82,28 @@ describe('FlashCardsComponent', () => {
     click('.flash-card-button');
     expect(element('.type-container')!.textContent!.trim()).toBe('adjective');
   });
+
+  it('should offer marking only once the card is flipped, then move on', () => {
+    open();
+    const answers: string[] = [];
+    fixture.componentInstance.answered.subscribe(({ card, knewIt }) => answers.push(`${card.id}:${knewIt}`));
+    expect(element('.got-it')).toBeNull();
+
+    click('.flash-card-button');
+    click('.got-it');
+    expect(card()).toContain('-ic');
+    expect(element('.got-it')).toBeNull();
+
+    click('.flash-card-button');
+    click('.missed');
+    expect(answers).toEqual(['1:true', '2:false']);
+  });
+
+  it('should not count the last card twice', () => {
+    open({ currentIndex: 1 });
+    click('.flash-card-button');
+    click('.got-it');
+
+    expect(element('.got-it')).toBeNull();
+  });
 });

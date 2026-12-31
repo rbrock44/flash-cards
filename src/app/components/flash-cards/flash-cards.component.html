@@ -31,4 +31,8 @@
       &#8594;
     </button>
   </div>
+  <div class="answer-row">
+    <button type="button" class="missed" *ngIf="canAnswer()" (click)="answer(false)">Missed</button>
+    <button type="button" class="got-it" *ngIf="canAnswer()" (click)="answer(true)">Got it</button>
+  </div>
 </div>
